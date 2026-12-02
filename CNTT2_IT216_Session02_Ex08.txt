@@ -1,0 +1,138 @@
+**BÀI 8**
+
+# REPORT – DỰNG LƯỚI VÀ PHÂN CẤP CHO MÀN HÌNH CHỌN LOẠI XE
+
+## BƯỚC 1. TÍNH TOÁN KÍCH THƯỚC LƯỚI
+
+### 1. Kích thước khung màn hình
+
+- Chiều rộng: 375px.
+- Chiều cao: 812px.
+- Số cột: 4 cột.
+- Lề trái: 16px.
+- Lề phải: 16px.
+- Rãnh giữa các cột: 16px.
+
+### 2. Phép tính
+
+**Vùng nội dung:**
+
+375 - 16 - 16 = 343px.
+
+**Chiều rộng một cột:**
+
+(343 - 3 × 16) ÷ 4 = 73,75px.
+
+**Bề rộng ô tên xe (2 cột):**
+
+2 × 73,75 + 16 = 163,5px.
+
+**Bề rộng ô thời gian chờ (1 cột):**
+
+73,75px.
+
+**Bề rộng ô giá (1 cột):**
+
+73,75px.
+
+**Bề rộng nút Đặt xe (4 cột):**
+
+343px.
+
+**Tổng chiều cao 3 hàng:**
+
+3 × 56 + 2 × 8 = 184px.
+
+### 3. Kích thước các thành phần
+
+- Khung màn hình: 375 × 812px.
+- Lề trái, phải: 16px.
+- Rãnh giữa các cột: 16px.
+- Chiều rộng vùng nội dung: 343px.
+- Chiều cao mỗi hàng: 56px.
+- Khoảng cách giữa các hàng: 8px.
+- Chiều cao nút Đặt xe: 48px.
+- Chiều rộng nút Đặt xe: 343px.
+
+Lưu ý: Do khung 375px và lề, rãnh cố định 16px nên chiều rộng cột tính ra là 73,75px. Khi dựng trên FigJam có thể làm tròn để hiển thị khoảng 74px.
+
+## BƯỚC 2. THIẾT KẾ DANH SÁCH CHỌN LOẠI XE
+
+### Nội dung danh sách
+
+| **Loại xe** | **Thời gian chờ** | **Giá cước** |
+|-------------|-------------------|--------------|
+| Bike        | 3 phút            | 18.000đ      |
+| Car 4 chỗ   | 5 phút            | 25.200đ      |
+| Car 7 chỗ   | 7 phút            | 31.200đ      |
+
+Giá cước đã bao gồm hệ số 1,2 do trời mưa.
+
+### Trạng thái được chọn
+
+- Loại xe mặc định được chọn: Car 4 chỗ.
+- Hàng Car 4 chỗ có viền đậm.
+- Có dấu tích ✓ và chữ "Đã chọn".
+- Không chỉ sử dụng màu sắc để thể hiện trạng thái được chọn.
+
+### Quy tắc chữ
+
+- Tên xe: 16px, SemiBold (600).
+- Thời gian chờ: 12px, Regular (400).
+- Giá cước: 16px, Bold (700).
+- Mỗi ô chỉ hiển thị một dòng.
+- Tên xe dài hơn sẽ được cắt bằng dấu ba chấm (...).
+
+### Màu sắc
+
+- Màu nền: #FFFFFF.
+- Màu chữ chính: #0F172A.
+- Màu chữ phụ: #64748B.
+- Viền hàng được chọn: #0F172A.
+- Màu nút Đặt xe: #10B981.
+- Màu chữ trên nút: #0F172A.
+
+## BƯỚC 3. KIỂM TRA PHÂN CẤP THỊ GIÁC
+
+**1. Kích thước:**
+
+Giá tiền được sử dụng chữ đậm 16px để dễ so sánh. Nút Đặt xe có chiều cao 48px và chữ rõ ràng để người dùng dễ nhận biết.
+
+**2. Độ tương phản:**
+
+Hàng Car 4 chỗ được chọn có viền đậm và dấu tích ✓ để nổi bật hơn hai hàng còn lại. Nút Đặt xe sử dụng màu #10B981 và chữ #0F172A.
+
+**3. Khoảng trắng:**
+
+Các hàng xe cao 56px, khoảng cách giữa hai hàng là 8px. Khoảng trắng giúp danh sách thoáng và dễ đọc.
+
+**4. Vị trí:**
+
+Danh sách xe được đặt ở khu vực trung tâm. Giá tiền nằm thẳng hàng ở cột cuối. Nút Đặt xe được đặt cố định ở phía dưới màn hình.
+
+### TRẬT TỰ QUÉT F-PATTERN
+
+1.  Người dùng nhìn hàng đầu tiên để nhận biết loại xe và giá.
+2.  Tiếp tục trượt dọc mép trái để xem các loại xe tiếp theo.
+3.  So sánh giá tiền theo chiều dọc ở cột bên phải.
+4.  Kết thúc tại nút Đặt xe ở phía dưới màn hình.
+
+## BƯỚC 4. ÁP DỤNG VÀO ỨNG DỤNG THỰC TẾ
+
+Ứng dụng áp dụng: Ứng dụng đặt đồ ăn ShopeeFood.
+
+Màn hình: Danh sách món ăn.
+
+| **Tên món ăn** | **Thời gian** | **Giá** |
+|----------------|---------------|---------|
+| Cơm gà         | 15 phút       | 35.000đ |
+| Bún bò         | 20 phút       | 40.000đ |
+| Phở bò         | 18 phút       | 45.000đ |
+
+Thông số thiết kế:
+
+- Mỗi hàng cao 56px.
+- Khoảng cách giữa các hàng: 8px.
+- Tổng chiều cao: 3 × 56 + 2 × 8 = 184px.
+- Sử dụng lưới 4 cột.
+- Tên món ăn chiếm 2 cột, thời gian chiếm 1 cột, giá chiếm 1 cột.
